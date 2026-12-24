@@ -1,10 +1,10 @@
-# Governed AI Analytics Architecture
+# Governed AI Analytics
 
-**A secure, semantic-aware foundation for natural-language analytics.**
+**A governed foundation for organization-specific natural-language analytics.**
 
 This independent, public-ready project explores a simple principle: **the LLM may propose a query; trusted application code decides whether and how it runs.** It is not affiliated with any organization or internal application.
 
-> Status: Phase 0 scaffold. No LLM, live database connector, or agent execution is wired yet. Nothing in this repository should be treated as production-ready.
+> Status: Early foundation. This iteration defines and validates a customer-authored semantic catalog. No LLM or live database execution is wired yet; this repository is not production-ready.
 
 ## Problem
 
@@ -39,8 +39,21 @@ flowchart TD
 
 - `GET /health` (local service health only)
 - `GET /api/v1/info` (project capabilities and implementation status)
-- Deny-by-default SQL query policy prototype; **not used to grant database access**
+- Prototype SQL syntax gate; **not used to grant database access**
 - Initial tests and CI checks
+
+## First iteration: define your semantic catalog
+
+The versioned JSON catalog in [`semantic/catalog.json`](semantic/catalog.json) is the first customer-facing contract. It describes project identity, a PostgreSQL schema, business entities and fields, evidence-backed relationships, metric definitions, and domains. It contains no SQL expressions. Restricted fields must be marked non-queryable; provisional metrics can be documented without enabling them for query planning.
+
+Validate the example from the repository root:
+
+```powershell
+cd backend
+python -m app.semantic validate ../semantic/catalog.json
+```
+
+Use the [semantic layer handbook](docs/SEMANTIC_LAYER_HANDBOOK.md) to make a copy for a project and author its catalog. Validation checks the document shape and its internal references. It does not inspect a database, verify that physical columns exist, establish that a relationship is true, or grant access to data.
 
 ## Local development
 
@@ -64,13 +77,13 @@ pytest -q
 
 ## Milestones
 
-1. **Phase 0:** public-safe repo, baseline API and tests — scaffold included.
-2. **Phase 1:** synthetic commerce dataset, curated semantic catalog, read-only PostgreSQL adapter.
-3. **Phase 2:** narrow natural-language-to-SQL workflow, AST allowlists, authorization, result caps.
-4. **Phase 3:** answer provenance, test questions, evaluation of correctness/security.
-5. **Phase 4:** analytics UI, chart recommendations, optional agentic multi-step planning.
+1. **Iteration 1:** semantic catalog contract, example, and local validation command — included.
+2. **Iteration 2:** synthetic PostgreSQL dataset, live catalog-to-schema checks, and least-privilege read-only adapter.
+3. **Iteration 3:** pluggable model adapter and narrow question-to-query workflow with independent policy enforcement.
+4. **Iteration 4:** curated project/organization bot configuration, provenance, and quality/security evaluations.
+5. **Iteration 5:** packaging and deployment paths for self-hosted installs and hosted SaaS.
 
-See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), and [roadmap](docs/ROADMAP.md).
+See the [semantic layer handbook](docs/SEMANTIC_LAYER_HANDBOOK.md), [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), and [roadmap](docs/ROADMAP.md).
 
 ## Responsible development
 

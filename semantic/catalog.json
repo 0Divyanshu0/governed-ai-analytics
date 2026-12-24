@@ -1,0 +1,56 @@
+{
+  "catalog_version": 1,
+  "project": {
+    "id": "sample_commerce",
+    "name": "Sample Commerce",
+    "description": "Synthetic example catalog for learning the semantic contract."
+  },
+  "data_source": { "kind": "postgres", "schema": "demo" },
+  "entities": [
+    {
+      "id": "customer",
+      "name": "Customer",
+      "relation": "customers",
+      "description": "One row per customer in the sample commerce system.",
+      "grain": "One row per customer_id.",
+      "fields": [
+        { "id": "customer_id", "column": "customer_id", "description": "Stable customer key used to relate orders to customers.", "data_type": "text", "sensitivity": "internal", "queryable": true },
+        { "id": "customer_name", "column": "customer_name", "description": "Customer display name. Not needed for aggregate questions.", "data_type": "text", "sensitivity": "restricted", "queryable": false }
+      ]
+    },
+    {
+      "id": "order",
+      "name": "Order",
+      "relation": "orders",
+      "description": "A customer purchase recorded by the commerce system.",
+      "grain": "One row per order_id.",
+      "fields": [
+        { "id": "order_id", "column": "order_id", "description": "Unique order key.", "data_type": "text", "sensitivity": "internal", "queryable": true },
+        { "id": "customer_id", "column": "customer_id", "description": "Customer key associated with the order.", "data_type": "text", "sensitivity": "internal", "queryable": true },
+        { "id": "status", "column": "status", "description": "Order lifecycle label as stored by the source.", "data_type": "text", "sensitivity": "internal", "queryable": true },
+        { "id": "total_amount", "column": "total_amount", "description": "Recorded order amount in the source currency.", "data_type": "numeric", "sensitivity": "internal", "queryable": true },
+        { "id": "created_at", "column": "created_at", "description": "Timestamp when the order was created.", "data_type": "timestamp with time zone", "sensitivity": "internal", "queryable": true }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "order_customer",
+      "from_entity": "order",
+      "from_field": "customer_id",
+      "to_entity": "customer",
+      "to_field": "customer_id",
+      "cardinality": "many_to_one",
+      "verified": true,
+      "evidence": "Synthetic demo schema declares orders.customer_id as a foreign key to customers.customer_id.",
+      "queryable": true
+    }
+  ],
+  "metrics": [
+    { "id": "order_count", "name": "Order count", "entity": "order", "description": "Number of order records. This does not imply the order is paid or fulfilled.", "aggregation": "count", "grain": "Order row; one row per order_id.", "filters": [], "status": "approved", "queryable": true },
+    { "id": "gross_order_value", "name": "Gross order value", "entity": "order", "description": "Sum of recorded order amounts; currency and refund treatment require source-specific confirmation.", "aggregation": "sum", "field": "total_amount", "grain": "Order row; one row per order_id.", "filters": [], "status": "provisional", "queryable": false }
+  ],
+  "domains": [
+    { "id": "commerce", "name": "Commerce", "description": "Basic customer and order concepts for the synthetic demonstration.", "entities": ["customer", "order"], "metrics": ["order_count", "gross_order_value"] }
+  ]
+}

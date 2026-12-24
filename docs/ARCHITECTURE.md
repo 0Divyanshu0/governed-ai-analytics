@@ -20,10 +20,14 @@
 - **Answer composer:** reports computed results with provenance, limitations, and exact metric definitions.
 - **Evaluation harness:** fixtures for correct queries, invalid joins, sensitive fields, unknown metrics, prompt injection and timeouts.
 
+## Semantic catalog contract
+
+The first implementation increment defines `semantic/catalog.json` as a versioned, customer-authored contract. It describes project and data-source identity, entities, fields, evidence-backed relationships, metrics, and domains. Metric aggregation is selected from a fixed vocabulary; catalogs cannot provide executable SQL fragments. The Python validator checks structure and references locally. It does not introspect a database or authorize access.
+
 ## Data flow
 
 Synthetic dataset -> restricted role / approved schema -> semantic context -> LLM proposal -> policy validation -> read-only execution -> bounded result -> grounded answer.
 
 ## Current status
 
-Only a FastAPI shell and prototype policy checks are implemented. The SQL policy is deliberately incomplete and must not be treated as a production security boundary. There are no database or LLM calls in Phase 0.
+The FastAPI shell, prototype SQL syntax gate, semantic catalog format, example catalog, and local catalog validator are implemented. There are no database or LLM calls yet. The SQL syntax gate and catalog validator are not production security boundaries.

@@ -1,30 +1,36 @@
 # Build roadmap
 
-## Phase 0 — bootstrap
-- [x] Name, purpose, non-proprietary boundary
-- [x] FastAPI shell and checks
-- [x] Basic CI and documentation
+## Iteration 1 — semantic contract (implemented)
 
-## Phase 1 — synthetic dataset and semantics
-- [ ] PostgreSQL Docker Compose service with synthetic commerce tables
-- [ ] Curated domain, relation, column, relationship and metric definitions
-- [ ] Explicit data grain and freshness fields
-- [ ] Migration mechanism and read-only role
+- Versioned customer-authored JSON catalog
+- Example commerce catalog with entities, fields, relationship evidence, metrics, and domains
+- Local validation command for catalog structure and references
+- Handbook for authoring and the current trust boundary
 
-## Phase 2 — safe question answering
-- [ ] Model adapter and structured query-plan output
-- [ ] Scoped catalog retrieval
-- [ ] Complete AST validator, role-based relation/column controls
-- [ ] Deterministic read-only executor, query timeout and row/byte limits
-- [ ] Grounded response with SQL/query provenance
+## Iteration 2 — local data demo
 
-## Phase 3 — evaluations
-- [ ] Gold-question dataset and query correctness tests
-- [ ] Negative tests for unauthorized columns, invalid joins, injection, ambiguous metrics
-- [ ] Latency, cost and failure metrics without sensitive logging
+- PostgreSQL Compose service with synthetic commerce data
+- Catalog-to-live-schema validation using a read-only database role
+- Field and join allowlists derived from validated catalog metadata
+- Bounded read-only query executor with server-side timeouts
 
-## Phase 4 — product UX
-- [ ] React/TypeScript conversational interface
-- [ ] Explain SQL and source metric definitions
-- [ ] Visual summaries and shareable demo
-- [ ] Optional multi-step planner with bounded tools
+## Iteration 3 — model connection and governed answers
+
+- Provider-neutral model interface with explicit configuration and health checks
+- Structured query-plan response, scoped semantic context, and policy validation
+- Grounded answer with metric definition and query provenance
+- Evaluation cases for correctness, ambiguity, unauthorized fields, unsafe joins, and prompt injection
+
+## Iteration 4 — curated bot configuration
+
+- Bot configuration scoped to a project and its semantic domains
+- Model selection and prompt policy configuration
+- Review and publish flow for semantic changes and bot behavior
+- User identity and project-level authorization before shared deployment
+
+## Iteration 5 — product delivery
+
+- Reproducible clone-and-run self-hosted package and operator handbook
+- Upgrade and backup guidance for catalogs and bot configuration
+- SaaS tenant isolation, secret management, audit events, quotas, and operational deployment
+- Clear boundary between customer-managed deployment and hosted service responsibilities

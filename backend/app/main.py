@@ -3,7 +3,7 @@ from fastapi import FastAPI
 app = FastAPI(
     title="Governed AI Analytics Architecture",
     version="0.1.0",
-    description="Public-safe Phase 0 scaffold; no LLM or database connection yet.",
+    description="Semantic catalog foundation; no LLM or database connection yet.",
 )
 
 
@@ -16,7 +16,7 @@ def health() -> dict[str, str]:
 def info() -> dict[str, object]:
     return {
         "name": "Governed AI Analytics Architecture",
-        "phase": "scaffold",
-        "implemented": ["health endpoint", "service metadata", "prototype SQL gate"],
+        "phase": "semantic_catalog_foundation",
+        "implemented": ["health endpoint", "service metadata", "semantic catalog validation", "prototype SQL syntax gate"],
         "not_implemented": ["LLM planning", "database execution", "agent tools"],
     }

@@ -10,7 +10,8 @@ This is a demonstration repository, not a security-certified product.
 - Add per-user authorization, rate limiting, query budgets, timeout handling and dataset-level permissions before any multi-user deployment.
 - Never log raw prompts, sensitive result rows, tokens, or database credentials.
 - Treat model-provided content and database text as untrusted.
+- Treat semantic catalogs as reviewed configuration, not as authorization. Field flags and relationship evidence must be checked against live schema and enforced independently at query time.
 
 ## Current status
 
-No live data access or LLM model integration exists. `query_policy.py` provides exploratory syntax gating only and is **not sufficient to safely authorize database execution**. A complete AST walk, scoped identifier resolution, and integration tests must precede any database connector.
+No live data access or LLM model integration exists. `query_policy.py` provides exploratory syntax gating only and is **not sufficient to safely authorize database execution**. The semantic catalog validator checks document shape and references only; it does not verify physical schema or grant access. A complete AST walk, scoped identifier and join resolution, and integration tests must precede any database connector.
